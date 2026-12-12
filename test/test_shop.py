@@ -1,0 +1,41 @@
+import pytest
+from playwright.sync_api import Page, expect
+from pages.shop_pages import LoginPage, InventoryPage, CartPage, CheckoutPage
+
+
+def test_full_order_flow(page: Page, login_page: LoginPage):
+    login_page.login("standard_user", "secret_sauce")
+
+    inventory = InventoryPage(page)
+    inventory.add_backpack()
+    inventory.go_to_cart()
+
+    cart = CartPage(page)
+    cart.proceed_to_checkout()
+
+    checkout = CheckoutPage(page)
+    checkout.fill_info_and_finish("Takumi", "Fujiwara", "629730")
+    expect(checkout.complete_header).to_have_text("Thank you for your order!")
+
+
+@pytest.mark.parametrize("username, password, error_text", [
+    ("locked_out_user", "secret_sauce", "Sorry, this user has been locked out."),
+    ("standard_user", "wrong_pass", "Username and password do not match"),
+    ("", "", "Username is required"),
+])
+def test_login_errors(page: Page, login_page: LoginPage, username: str, password: str, error_text: str):
+    login_page.login(username, password)
+    expect(page.locator("[data-test='error']")).to_contain_text(error_text)
+
+
+def test_save_auth_state(page: Page, login_page: LoginPage):
+    login_page.login("standard_user", "secret_sauce")
+    page.context.storage_state(path="state.json")
+
+def test_fast_add_to_cart_with_state(auth_page: Page):
+    inventory = InventoryPage(auth_page)
+    inventory.add_backpack()
+    inventory.go_to_cart()
+    expect(auth_page.locator(".shopping_cart_badge")).to_have_text("1")
+
+
