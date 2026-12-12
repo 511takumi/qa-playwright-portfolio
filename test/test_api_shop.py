@@ -43,3 +43,11 @@ def test_update_post(api_request_context: APIRequestContext):
     assert response.status == 200
     data = response.json()
     assert data["title"] == "Updated Skyline R33"
+
+def test_get_posts_by_user(api_request_context: APIRequestContext):
+    response = api_request_context.get("https://jsonplaceholder.typicode.com/posts?userId=1")
+    assert response.status == 200
+    data = response.json()
+    assert len(data) == 10
+    assert data[0]["userId"] == 1
+                                       
