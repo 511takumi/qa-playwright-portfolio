@@ -50,4 +50,13 @@ def test_get_posts_by_user(api_request_context: APIRequestContext):
     data = response.json()
     assert len(data) == 10
     assert data[0]["userId"] == 1
-                                       
+
+import pytest
+
+@pytest.mark.parametrize("user_id", [1, 2, 3])
+def test_get_posts_multiple_users(api_request_context, user_id):
+    response = api_request_context.get(f"https://jsonplaceholder.typicode.com/posts?userId={user_id}")
+    assert response.status == 200
+    posts = response.json()
+    assert len(posts) > 0
+    assert all(post["userId"] == user_id for post in posts)
