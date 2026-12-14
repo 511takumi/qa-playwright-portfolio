@@ -1,3 +1,4 @@
+[![Playwright QA Tests](https://github.com/511takumi/qa-playwright-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/511takumi/qa-playwright-portfolio/actions/workflows/tests.yml)
 # QA Automation Portfolio (Python + Playwright + Pytest)
 
 Automated UI and API test framework built with Python, Playwright, and Pytest.
