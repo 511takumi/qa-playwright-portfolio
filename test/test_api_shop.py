@@ -60,3 +60,9 @@ def test_get_posts_multiple_users(api_request_context, user_id):
     posts = response.json()
     assert len(posts) > 0
     assert all(post["userId"] == user_id for post in posts)
+
+def test_get_non_existent_post_returns_404(api_request_context):
+    base_url = "https://jsonplaceholder.typicode.com/posts/99999"
+    response = api_request_context.get(f"{base_url}/posts/99999")
+    assert response.status == 404
+    assert response.json() == {}

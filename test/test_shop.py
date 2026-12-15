@@ -22,6 +22,7 @@ def test_full_order_flow(page: Page, login_page: LoginPage):
     ("locked_out_user", "secret_sauce", "Sorry, this user has been locked out."),
     ("standard_user", "wrong_pass", "Username and password do not match"),
     ("", "", "Username is required"),
+    ("standard_user", "", "Password is required"),
 ])
 def test_login_errors(page: Page, login_page: LoginPage, username: str, password: str, error_text: str):
     login_page.login(username, password)
@@ -37,5 +38,4 @@ def test_fast_add_to_cart_with_state(auth_page: Page):
     inventory.add_backpack()
     inventory.go_to_cart()
     expect(auth_page.locator(".shopping_cart_badge")).to_have_text("1")
-
 

@@ -19,7 +19,7 @@ class LoginPage:
 
 class InventoryPage:
     def __init__(self, page: Page):
-        self.page = page.click
+        self.page = page
         self.add_backpack_btn = page.locator("#add-to-cart-sauce-labs-backpack")
         self.cart_link = page.locator(".shopping_cart_link")
 
