@@ -24,5 +24,12 @@ jobs:
           pip install -r requirements.txt
           playwright install chromium --with-deps
 
-      - name: Run Pytest suite
-        run: pytest -W ignore -v
+      - name: Run Pytest suite with Allure
+        run: pytest -W ignore -v --alluredir=allure-results
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results
