@@ -30,12 +30,9 @@ jobs:
       - name: Run Pytest suite with Allure
         run: pytest -W ignore -v --alluredir=allure-results
 
-      - name: Generate Allure Report
+      - name: Generate Allure HTML Report
         if: always()
-        uses: simple-elf/allure-report-action@v1.7
-        with:
-          allure_results: allure-results
-          allure_report: allure-report
+        run: npx allure-commandline generate allure-results -o allure-report --clean
 
       - name: Deploy Allure Report to GitHub Pages
         if: always()
