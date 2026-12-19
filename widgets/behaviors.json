@@ -1,1 +1,1 @@
-{"total":17,"items":[]}
+{"total":13,"items":[{"uid":"f834241fe28c94739b4bf0ea54222c97","name":"UI: Авторизация","statistic":{"failed":0,"broken":0,"skipped":0,"passed":5,"unknown":0,"total":5}},{"uid":"44907d9c7065d4c3f8deae7610344354","name":"UI: Оформление заказа","statistic":{"failed":0,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":1}},{"uid":"4fc668bdcbc30783abb66da874b11ea2","name":"UI: Каталог и корзина","statistic":{"failed":0,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":1}}]}
