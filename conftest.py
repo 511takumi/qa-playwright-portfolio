@@ -1,5 +1,6 @@
 import pytest
-from playwright.sync_api import Page
+import allure
+from playwright.sync_api import Page, Playwright
 from pages.shop_pages import LoginPage
 
 
@@ -17,11 +18,23 @@ def auth_page(page: Page):
     lp.login("standard_user", "secret_sauce")
     return page
 
-from playwright.sync_api import Playwright
-
 
 @pytest.fixture
 def api_request_context(playwright: Playwright):
     request_context = playwright.request.new_context()
     yield request_context
     request_context.dispose()
+
+
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    rep = outcome.get_result()
+    if rep.when == "call" and rep.failed:
+        page = item.funcargs.get("page")
+        if page:
+            allure.attach(
+                page.screenshot(),
+                name="failure_screenshot",
+                attachment_type=allure.attachment_type.PNG,
+            )

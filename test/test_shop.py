@@ -1,8 +1,11 @@
 import pytest
+import allure
 from playwright.sync_api import Page, expect
 from pages.shop_pages import LoginPage, InventoryPage, CartPage, CheckoutPage
 
 
+@allure.feature("UI: Оформление заказа")
+@allure.title("Полный сквозной сценарий покупки товара (E2E)")
 def test_full_order_flow(page: Page, login_page: LoginPage):
     login_page.login("standard_user", "secret_sauce")
 
@@ -18,6 +21,8 @@ def test_full_order_flow(page: Page, login_page: LoginPage):
     expect(checkout.complete_header).to_have_text("Thank you for your order!")
 
 
+@allure.feature("UI: Авторизация")
+@allure.title("Проверка ошибок входа: {username}")
 @pytest.mark.parametrize("username, password, error_text", [
     ("locked_out_user", "secret_sauce", "Sorry, this user has been locked out."),
     ("standard_user", "wrong_pass", "Username and password do not match"),
@@ -29,10 +34,15 @@ def test_login_errors(page: Page, login_page: LoginPage, username: str, password
     expect(page.locator("[data-test='error']")).to_contain_text(error_text)
 
 
+@allure.feature("UI: Авторизация")
+@allure.title("Сохранение состояния сессии (Storage State)")
 def test_save_auth_state(page: Page, login_page: LoginPage):
     login_page.login("standard_user", "secret_sauce")
     page.context.storage_state(path="state.json")
 
+
+@allure.feature("UI: Каталог и корзина")
+@allure.title("Быстрое добавление товара в корзину с готовой сессией")
 def test_fast_add_to_cart_with_state(auth_page: Page):
     inventory = InventoryPage(auth_page)
     inventory.add_backpack()
