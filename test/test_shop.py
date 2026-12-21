@@ -49,3 +49,14 @@ def test_fast_add_to_cart_with_state(auth_page: Page):
     inventory.go_to_cart()
     expect(auth_page.locator(".shopping_cart_badge")).to_have_text("1")
 
+@allure.feature("UI: Каталог и корзина")
+@allure.title("Добавление двух товаров в корзину (рюкзак и велофонарь)")
+def test_add_two_items_to_cart(auth_page: Page):
+    inventory = InventoryPage(auth_page)
+    inventory.add_backpack()
+    inventory.add_bike_light()
+    inventory.go_to_cart()
+    expect(auth_page.locator(".shopping_cart_badge")).to_have_text("2")
+
+
+

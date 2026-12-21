@@ -21,14 +21,17 @@ class InventoryPage:
     def __init__(self, page: Page):
         self.page = page
         self.add_backpack_btn = page.locator("#add-to-cart-sauce-labs-backpack")
+        self.add_bike_light_btn = page.locator("#add-to-cart-sauce-labs-bike-light")
         self.cart_link = page.locator(".shopping_cart_link")
 
     def add_backpack(self):
         self.add_backpack_btn.click()
+    def add_bike_light(self):
+        self.add_bike_light_btn.click()
+
 
     def go_to_cart(self):
-        self.cart_link.click()
-
+        self.cart_link.click() 
 
 class CartPage:
     def __init__(self, page: Page):
