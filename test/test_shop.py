@@ -6,17 +6,16 @@ from pages.shop_pages import LoginPage, InventoryPage, CartPage, CheckoutPage
 
 @allure.feature("UI: Оформление заказа")
 @allure.title("Полный сквозной сценарий покупки товара (E2E)")
-def test_full_order_flow(page: Page, login_page: LoginPage):
-    login_page.login("standard_user", "secret_sauce")
+def test_full_order_flow(auth_page: Page):
 
-    inventory = InventoryPage(page)
+    inventory = InventoryPage(auth_page)
     inventory.add_backpack()
     inventory.go_to_cart()
 
-    cart = CartPage(page)
+    cart = CartPage(auth_page)
     cart.proceed_to_checkout()
 
-    checkout = CheckoutPage(page)
+    checkout = CheckoutPage(auth_page)
     checkout.fill_info_and_finish("Takumi", "Fujiwara", "629730")
     expect(checkout.complete_header).to_have_text("Thank you for your order!")
 
