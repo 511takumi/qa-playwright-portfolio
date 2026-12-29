@@ -57,5 +57,14 @@ def test_add_two_items_to_cart(auth_page: Page):
     inventory.go_to_cart()
     expect(auth_page.locator(".shopping_cart_badge")).to_have_text("2")
 
+@allure.feature("UI: Каталог и корзина")
+@allure.title("Сортировка товаров по возрастанию цены (Low to High)")
+def test_sort_by_price_low_to_high(auth_page: Page):
+    inventory = InventoryPage(auth_page)
+    inventory.sort_by_price_low_to_high()
+    prices = inventory.get_all_prices()
+    assert prices == sorted(prices), f"Цены не отсортированы по возрастанию: {prices}"
+
+
 
 

@@ -23,15 +23,25 @@ class InventoryPage:
         self.add_backpack_btn = page.locator("#add-to-cart-sauce-labs-backpack")
         self.add_bike_light_btn = page.locator("#add-to-cart-sauce-labs-bike-light")
         self.cart_link = page.locator(".shopping_cart_link")
+        self.sort_select = page.locator(".product_sort_container")
+        self.item_prices = page.locator(".inventory_item_price")
 
     def add_backpack(self):
         self.add_backpack_btn.click()
+
     def add_bike_light(self):
         self.add_bike_light_btn.click()
 
-
     def go_to_cart(self):
-        self.cart_link.click() 
+        self.cart_link.click()
+
+    def sort_by_price_low_to_high(self):
+        self.sort_select.select_option("lohi")
+
+    def get_all_prices(self) -> list[float]:
+        raw_prices = self.item_prices.all_inner_texts()
+        return [float(price.replace("$", "")) for price in raw_prices]
+
 
 class CartPage:
     def __init__(self, page: Page):

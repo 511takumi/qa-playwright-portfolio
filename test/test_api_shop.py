@@ -72,3 +72,15 @@ def test_get_posts_multiple_users(api_request_context: APIRequestContext, user_i
     posts = response.json()
     assert len(posts) > 0
     assert all(post["userId"] == user_id for post in posts)
+
+@allure.feature("API: Работа с постами")
+@allure.title("GET (Headers): Запрос с кастомным Bearer-токеном и заголовками")
+def test_get_post_with_auth_headers(api_request_context: APIRequestContext):
+    custom_headers = {
+        "Authorization": "Bearer fake_qa_portfolio_token_2026",
+        "Accept": "application/json"
+    }
+    response = api_request_context.get(f"{BASE_URL}/posts/1", headers=custom_headers)
+    assert response.status == 200
+    assert "application/json" in response.headers.get("content-type", "")
+    assert response.json()["id"] == 1
