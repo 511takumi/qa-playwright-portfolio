@@ -72,4 +72,3 @@
    ```bash
    allure serve allure-results
    
-   py -c "p='README.md'; t=open(p,encoding='utf-8').read(); t=t.replace('https://github.io', 'https://'+'511takumi.github.io/qa-playwright-portfolio/'); t=t.replace('git clone https://github.com', 'git clone https://'+'https://github.com'); open(p,'w',encoding='utf-8').write(t)"
